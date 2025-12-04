@@ -6,10 +6,8 @@ document.addEventListener('DOMContentLoaded', () => {
     // Load tasks from Local Storage
     loadTasks();
 
-    // Add task on button click
+    // Attach Event Listeners
     addButton.addEventListener('click', () => addTask());
-
-    // Add task on Enter key press
     taskInput.addEventListener('keypress', (event) => {
         if (event.key === 'Enter') addTask();
     });
@@ -30,11 +28,11 @@ document.addEventListener('DOMContentLoaded', () => {
         // Create remove button
         const removeBtn = document.createElement('button');
         removeBtn.textContent = 'Remove';
-        removeBtn.className = 'remove-btn';
-        removeBtn.onclick = () => {
+        removeBtn.classList.add('remove-btn');  // <-- use classList.add
+        removeBtn.addEventListener('click', () => {
             li.remove();
             removeFromLocalStorage(text);
-        };
+        });
 
         li.appendChild(removeBtn);
         taskList.appendChild(li);
